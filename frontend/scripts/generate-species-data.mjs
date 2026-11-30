@@ -90,7 +90,12 @@ function traitsFor(speciesKey) {
   for (const traitId of Object.keys(TRAIT_LABELS)) {
     const raw = (row[traitId] || '').trim()
     if (SKIP_VALUES.has(raw)) continue
-    out.push({ label: TRAIT_LABELS[traitId], value: valueLabel(traitId, raw) })
+    out.push({
+      id: traitId,
+      label: TRAIT_LABELS[traitId],
+      valueKey: raw,
+      value: valueLabel(traitId, raw),
+    })
   }
   return out
 }

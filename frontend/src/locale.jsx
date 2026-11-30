@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import messages from './data/my.json'
 import questions from './data/questions-my.json'
 import speciesNames from './data/species-my.json'
+import speciesTraits from './data/species-traits-my.json'
 
 const Locale = createContext(null)
 
@@ -30,9 +31,25 @@ export function LocaleProvider({ children }) {
     ? questions[id]?.options?.[value] ?? (value === 'unknown' ? t('Not sure') : fallback)
     : fallback
   const speciesName = (key, fallback) => language === 'my' ? speciesNames[key] ?? fallback : fallback
+  const speciesTraitLabel = (id, fallback) => language === 'my'
+    ? speciesTraits[id]?.label ?? questions[id]?.label ?? fallback
+    : fallback
+  const speciesTraitValue = (id, value, fallback) => language === 'my'
+    ? speciesTraits[id]?.values?.[value] ?? questions[id]?.options?.[value] ?? fallback
+    : fallback
 
   return (
-    <Locale.Provider value={{ language, setLanguage, t, questionText, traitLabel, optionText, speciesName }}>
+    <Locale.Provider value={{
+      language,
+      setLanguage,
+      t,
+      questionText,
+      traitLabel,
+      optionText,
+      speciesName,
+      speciesTraitLabel,
+      speciesTraitValue,
+    }}>
       {children}
     </Locale.Provider>
   )
