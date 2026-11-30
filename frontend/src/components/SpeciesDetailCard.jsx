@@ -1,14 +1,18 @@
+import { useLocale } from '../locale'
 import { useEffect, useRef, useState } from 'react'
 import { X, ExternalLink, Loader2, PawPrint } from 'lucide-react'
 import ImageWithFallback from './ImageWithFallback'
 import { groupName } from '../orderMeta'
 import { getSpeciesDetail } from '../api'
+import speciesImages from '../data/species-images.json'
+import burmeseDescriptions from '../data/species-descriptions-my.json'
 
 function hasText(value) {
   return typeof value === 'string' && value.trim().length > 0
 }
 
 export default function SpeciesDetailCard({ species, shouldLoad = true, onClose }) {
+  const { t, language, speciesName } = useLocale()
   const speciesKey = species.key
   const [enriched, setEnriched] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -46,8 +50,10 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
     }
   }, [speciesKey, shouldLoad])
 
-  const commonName = enriched?.commonName || species.commonName || species.key
+  const commonName = speciesName(speciesKey, enriched?.commonName || species.commonName || species.key)
   const scientificName = enriched?.scientificName || species.scientificName
+  const burmeseDescription = language === 'my' ? burmeseDescriptions[speciesKey] : null
+  const description = burmeseDescription?.text || enriched?.description?.text
   const traits = Array.isArray(species.traits) ? species.traits : []
 
   const taxonomy = [
@@ -59,14 +65,14 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
   return (
     <div className="detail-card" onClick={(event) => event.stopPropagation()}>
       {onClose && (
-        <button type="button" className="detail-close" onClick={onClose} aria-label="Close">
+        <button type="button" className="detail-close" onClick={onClose} aria-label={t("Close")}>
           <X size={18} />
         </button>
       )}
 
       <span className="detail-badge">
         <PawPrint size={15} strokeWidth={2.25} />
-        {groupName(species.group)}
+        {t(groupName(species.group))}
       </span>
 
       <div className="detail-media" aria-hidden="true">
@@ -77,6 +83,7 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
         ) : (
           <ImageWithFallback
             src={enriched?.image?.url}
+            fallbackSrc={speciesImages[speciesKey]}
             alt=""
             className="detail-media-img"
           />
@@ -90,12 +97,28 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
             {hasText(scientificName) && <p className="detail-scientific">{scientificName}</p>}
           </div>
 
+          {shouldLoad && hasText(description) && (
+            <div className="detail-description">
+              <p lang={burmeseDescription ? 'my' : 'en'}>{description}</p>
+              {burmeseDescription?.source && (
+                <div className="detail-sources">
+                  <a href={burmeseDescription.source} target="_blank" rel="noreferrer">
+                    {t(burmeseDescription.sourceType === 'checklist' ? 'Myanmar mammal checklist' : 'Translated from Wikipedia')} <ExternalLink size={12} />
+                  </a>
+                  {burmeseDescription.sourceType !== 'checklist' && <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
+                    CC BY-SA 4.0 <ExternalLink size={12} />
+                  </a>}
+                </div>
+              )}
+            </div>
+          )}
+
           {taxonomy.length > 0 && (
             <div className="detail-stats">
               {taxonomy.map(([label, value]) => (
                 <div className="detail-stat" key={label}>
                   <div>
-                    <span className="detail-stat-label">{label}</span>
+                    <span className="detail-stat-label">{t(label)}</span>
                     <span className="detail-stat-value">{value}</span>
                   </div>
                 </div>
@@ -105,7 +128,7 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
 
           {traits.length > 0 && (
             <div className="detail-traits">
-              <p className="detail-traits-title">How to recognise it</p>
+              <p className="detail-traits-title">{t("How to recognise it")}</p>
               <dl className="detail-traits-grid">
                 {traits.map((trait) => (
                   <div className="detail-trait" key={trait.label + trait.value}>
@@ -119,25 +142,23 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
 
           {shouldLoad && loading && (
             <div className="detail-inline-loading">
-              <Loader2 className="spin" size={18} /> Loading photo &amp; description&hellip;
+              <Loader2 className="spin" size={18} /> {t("Loading photo & description…")}
             </div>
           )}
 
-          {shouldLoad && !loading && error && (
-            <p className="detail-inline-note">Photo and description are temporarily unavailable.</p>
+          {shouldLoad && !loading && error && !hasText(description) && (
+            <p className="detail-inline-note">{t("Photo and description are temporarily unavailable.")}</p>
           )}
 
           {shouldLoad && !loading && !error && enriched && (
             <>
-              {hasText(enriched.description?.text) ? (
-                <p className="detail-description">{enriched.description.text}</p>
-              ) : (
-                <p className="detail-inline-note">No description available yet.</p>
+              {!hasText(description) && (
+                <p className="detail-inline-note">{t("No description available yet.")}</p>
               )}
 
               {enriched.image?.attribution && (
                 <p className="detail-attribution">
-                  Photo: {enriched.image.attribution}
+                  {t('Photo')}: {enriched.image.attribution}
                   {enriched.image.source ? ` · ${enriched.image.source}` : ''}
                   {enriched.image.license ? ` · ${enriched.image.license}` : ''}
                 </p>
@@ -146,7 +167,7 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
               {Array.isArray(enriched.sources) && enriched.sources.length > 0 && (
                 <div className="detail-sources">
                   {enriched.sources.map((source) => (
-                    <a key={source.url} href={source.url} target="_blank" rel="noreferrer">
+                    source.url !== burmeseDescription?.source && <a key={source.url} href={source.url} target="_blank" rel="noreferrer">
                       {source.name} <ExternalLink size={12} />
                     </a>
                   ))}

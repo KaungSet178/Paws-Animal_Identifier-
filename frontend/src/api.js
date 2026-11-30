@@ -52,17 +52,18 @@ function cachedRequest(path) {
     return cached.promise
   }
 
-  const promise = request(path).catch((error) => {
-    getCache.delete(path)
-    throw error
-  })
-
-  getCache.set(path, {
-    expiresAt: now + GET_CACHE_TTL_MS,
-    promise,
-  })
-
-  return promise
+  const entry = { expiresAt: now + GET_CACHE_TTL_MS }
+  entry.promise = request(path)
+    .then((data) => {
+      if (!data?.description?.text?.trim()) entry.expiresAt = Date.now() + 60_000
+      return data
+    })
+    .catch((error) => {
+      if (getCache.get(path) === entry) getCache.delete(path)
+      throw error
+    })
+  getCache.set(path, entry)
+  return entry.promise
 }
 
 export function getHealth() {

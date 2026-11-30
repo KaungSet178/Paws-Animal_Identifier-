@@ -1,3 +1,4 @@
+import { useLocale } from '../locale'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertTriangle, ArrowLeft, CircleHelp, Loader2, RotateCcw, SearchX } from 'lucide-react'
@@ -39,6 +40,7 @@ function QuestionOptionImage({ src, label }) {
 }
 
 export default function Identify() {
+  const { t, language, questionText, traitLabel, optionText } = useLocale()
   const [observations, setObservations] = useState([])
   const [answerLabels, setAnswerLabels] = useState({})
   const [currentQuestion, setCurrentQuestion] = useState(null)
@@ -131,7 +133,7 @@ export default function Identify() {
 
   const answeredChips = observations.map((observation) => (
     <span className="chip" key={observation.attribute}>
-      {attributeLabel(observation.attribute)}: {answerLabels[observation.attribute] || observation.value}
+      {traitLabel(observation.attribute, attributeLabel(observation.attribute))}: {optionText(observation.attribute, observation.value, answerLabels[observation.attribute] || observation.value)}
     </span>
   ))
 
@@ -139,27 +141,23 @@ export default function Identify() {
     <div className="page identify-page">
       <SafetyBanner
         className="identify-safety-notice"
-        text="Observe wildlife from a safe distance. If you're unsure about a feature, choose 'Not sure.'"
+        text={t("Observe wildlife from a safe distance. If you're unsure about a feature, choose 'Not sure.'")}
       />
 
       {status === 'error' && errorInfo && (
         <section className="error-screen">
           <div className="no-match-card">
             <AlertTriangle size={32} />
-            <p className="no-match-message">{errorInfo.message}</p>
+            <p className="no-match-message">{errorInfo.correctable && language === 'my' ? t('Check your answers and try again.') : t(errorInfo.message)}</p>
           </div>
           <div className="no-match-actions">
             {errorInfo.correctable && observations.length > 0 && (
               <button type="button" className="secondary-button" onClick={goBack}>
-                <ArrowLeft size={16} /> Go Back
-              </button>
+                <ArrowLeft size={16} /> {t("Go Back")}</button>
             )}
-            <button type="button" className="primary-button" onClick={() => runIdentify(observations)}>
-              Try Again
-            </button>
+            <button type="button" className="primary-button" onClick={() => runIdentify(observations)}>{t("Try Again")}</button>
             <button type="button" className="secondary-button" onClick={restart}>
-              <RotateCcw size={16} /> Start Over
-            </button>
+              <RotateCcw size={16} /> {t("Start Over")}</button>
           </div>
         </section>
       )}
@@ -168,17 +166,15 @@ export default function Identify() {
         <section className="question-screen">
           {observations.length > 0 ? (
             <button type="button" className="question-back" onClick={goBack} disabled={loading}>
-              <ArrowLeft size={18} /> Back
-            </button>
+              <ArrowLeft size={18} /> {t("Back")}</button>
           ) : (
             <Link to="/" className="question-back">
-              <ArrowLeft size={18} /> Back
-            </Link>
+              <ArrowLeft size={18} /> {t("Back")}</Link>
           )}
 
-          <p className="question-progress">Question {observations.length + 1}</p>
+          <p className="question-progress">{t('Question')} {observations.length + 1}</p>
 
-          <h2>{currentQuestion.text}</h2>
+          <h2>{questionText(currentQuestion)}</h2>
 
           {answeredChips.length > 0 && <div className="answered-chips">{answeredChips}</div>}
 
@@ -204,8 +200,8 @@ export default function Identify() {
                         <CircleHelp size={28} strokeWidth={1.75} />
                       </span>
                     )}
-                    <QuestionOptionImage src={imageSrc} label={option.label} />
-                    <span className="option-card-label">{option.label}</span>
+                    <QuestionOptionImage src={imageSrc} label={optionText(currentQuestion.id, option.value, option.label)} />
+                    <span className="option-card-label">{optionText(currentQuestion.id, option.value, option.label)}</span>
                   </button>
                 )
               })}
@@ -223,20 +219,20 @@ export default function Identify() {
       {loading && status !== 'questioning' && status !== 'error' && (
         <div className="page-loading">
           <Loader2 className="spin" size={28} />
-          <span>Checking your observations&hellip;</span>
+          <span>{t("Checking your observations…")}</span>
         </div>
       )}
 
       {!loading && status === 'complete' && (
         <section className="result-screen">
           <header className="result-header">
-            <p className="result-eyebrow">Identification Result</p>
-            <h2>Best match</h2>
+            <p className="result-eyebrow">{t("Identification Result")}</p>
+            <h2>{t("Best match")}</h2>
           </header>
 
           {answeredChips.length > 0 && (
             <div className="result-choices">
-              <p className="result-choices-title">Based on what you told us</p>
+              <p className="result-choices-title">{t("Based on what you told us")}</p>
               <div className="result-choices-tags">{answeredChips}</div>
             </div>
           )}
@@ -246,14 +242,13 @@ export default function Identify() {
           ) : (
             <div className="no-match-card">
               <SearchX size={32} />
-              <p className="no-match-message">No matching species were returned for these observations.</p>
+              <p className="no-match-message">{t("No matching species were returned for these observations.")}</p>
             </div>
           )}
 
           <div className="result-actions">
             <button type="button" className="secondary-button" onClick={restart}>
-              <RotateCcw size={16} /> Start Over
-            </button>
+              <RotateCcw size={16} /> {t("Start Over")}</button>
           </div>
         </section>
       )}
@@ -261,18 +256,15 @@ export default function Identify() {
       {!loading && status === 'ambiguous' && (
         <section className="result-screen">
           <header className="result-header">
-            <p className="result-eyebrow">Identification Result</p>
-            <h2>Possible matches</h2>
+            <p className="result-eyebrow">{t("Identification Result")}</p>
+            <h2>{t("Possible matches")}</h2>
           </header>
 
-          <p className="ambiguous-note">
-            We could not confidently distinguish between these animals based on the available
-            observations.
-          </p>
+          <p className="ambiguous-note">{t("We could not confidently distinguish between these animals based on the available observations.")}</p>
 
           {answeredChips.length > 0 && (
             <div className="result-choices">
-              <p className="result-choices-title">Based on what you told us</p>
+              <p className="result-choices-title">{t("Based on what you told us")}</p>
               <div className="result-choices-tags">{answeredChips}</div>
             </div>
           )}
@@ -285,8 +277,7 @@ export default function Identify() {
 
           <div className="result-actions">
             <button type="button" className="secondary-button" onClick={restart}>
-              <RotateCcw size={16} /> Start Over
-            </button>
+              <RotateCcw size={16} /> {t("Start Over")}</button>
           </div>
         </section>
       )}
@@ -295,22 +286,17 @@ export default function Identify() {
         <section className="no-match-screen">
           <div className="no-match-card">
             <SearchX size={32} />
-            <p className="no-match-message">
-              There isn&rsquo;t enough information to identify this animal reliably. Try again if
-              you can provide more observable details.
-            </p>
+            <p className="no-match-message">{t("There isn’t enough information to identify this animal reliably. Try again if you can provide more observable details.")}</p>
           </div>
           <div className="no-match-actions">
             <button type="button" className="secondary-button" onClick={restart}>
-              <RotateCcw size={16} /> Start Over
-            </button>
+              <RotateCcw size={16} /> {t("Start Over")}</button>
           </div>
         </section>
       )}
 
       {!loading && status === 'idle' && (
-        <p className="page-error">
-          Unable to start identification. <Link to="/">Return home</Link>.
+        <p className="page-error">{t("Unable to start identification.")} <Link to="/">{t("Return home")}</Link>.
         </p>
       )}
     </div>

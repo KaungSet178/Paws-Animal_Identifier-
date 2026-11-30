@@ -41,3 +41,24 @@ img {
   max-width: 100%;
   display: block;
 }
+
+:lang(my) {
+  font-family: 'Noto Sans Myanmar', 'Myanmar Text', Padauk, sans-serif;
+}
+
+.language-switch {
+  max-width: 7rem;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}

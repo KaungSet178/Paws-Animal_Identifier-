@@ -15,18 +15,39 @@ function imageFromPage(page) {
 
 async function lookup(scientificName, options = {}) {
   const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(scientificName)}`;
-  const page = await (options.fetchJson || fetchJson)(url, options);
-  if (!page || page.type === 'https://mediawiki.org/wiki/HyperSwitch/errors/not_found') return null;
-  if (!page.extract && !page.content_urls) return null;
+  const request = options.fetchJson || fetchJson;
+  let page;
+  try {
+    page = await request(url, options);
+  } catch {
+    // The Action API can still resolve scientific-name redirects when the summary endpoint fails.
+  }
 
-  const pageUrl = page.content_urls && page.content_urls.desktop && page.content_urls.desktop.page
-    ? page.content_urls.desktop.page
-    : null;
+  let pageUrl = page?.content_urls?.desktop?.page || null;
+  let extract = page?.type === 'disambiguation' ? null : page?.extract;
+  if (!extract?.trim()) {
+    const params = new URLSearchParams({
+      action: 'query', titles: scientificName, redirects: '1', prop: 'extracts|info|pageprops',
+      inprop: 'url', explaintext: '1', exintro: '1', exsentences: '3', format: 'json', formatversion: '2'
+    });
+    try {
+      const response = await request(`https://en.wikipedia.org/w/api.php?${params}`, options);
+      const article = response?.query?.pages?.[0];
+      if (article && !article.missing && !Object.hasOwn(article.pageprops || {}, 'disambiguation')) {
+        extract = article.extract;
+        pageUrl = article.fullurl || pageUrl;
+      }
+    } catch (error) {
+      if (!page) throw error;
+    }
+  }
+
+  if (!extract?.trim() && !pageUrl) return null;
 
   return {
-    title: page.title || null,
-    description: page.extract ? { text: page.extract, source: 'Wikipedia' } : null,
-    image: imageFromPage(page),
+    title: page?.title || null,
+    description: extract?.trim() ? { text: extract.trim(), source: 'Wikipedia' } : null,
+    image: page ? imageFromPage(page) : null,
     url: pageUrl,
     source: pageUrl ? { name: 'Wikipedia', url: pageUrl } : null
   };

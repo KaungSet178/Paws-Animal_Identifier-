@@ -1,3 +1,4 @@
+import { useLocale } from '../locale'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, ExternalLink, Loader2, MapPin } from 'lucide-react'
 import ImageWithFallback from './ImageWithFallback'
@@ -9,6 +10,7 @@ function hasText(value) {
 }
 
 export default function SpeciesPanel({ candidate, highlight = false }) {
+  const { t, speciesName } = useLocale()
   const [species, setSpecies] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -36,7 +38,7 @@ export default function SpeciesPanel({ candidate, highlight = false }) {
       })
   }, [candidate.key])
 
-  const commonName = species?.commonName || candidate.commonName || candidate.key
+  const commonName = speciesName(candidate.key, species?.commonName || candidate.commonName || candidate.key)
   const scientificName = species?.scientificName || candidate.scientificName
 
   return (
@@ -58,12 +60,11 @@ export default function SpeciesPanel({ candidate, highlight = false }) {
 
         {loading && (
           <div className="species-panel-loading">
-            <Loader2 className="spin" size={18} /> Loading additional information&hellip;
-          </div>
+            <Loader2 className="spin" size={18} />{t("Loading additional information…")}</div>
         )}
 
         {!loading && error && (
-          <p className="species-panel-note">Additional information is temporarily unavailable.</p>
+          <p className="species-panel-note">{t("Additional information is temporarily unavailable.")}</p>
         )}
 
         {!loading && !error && species && (
@@ -71,7 +72,7 @@ export default function SpeciesPanel({ candidate, highlight = false }) {
             {hasText(species.description?.text) ? (
               <p className="species-panel-description">{species.description.text}</p>
             ) : (
-              <p className="species-panel-note">No description available yet.</p>
+              <p className="species-panel-note">{t("No description available yet.")}</p>
             )}
 
             {hasText(species.distribution?.summary) && (
@@ -82,7 +83,7 @@ export default function SpeciesPanel({ candidate, highlight = false }) {
 
             {species.image?.attribution && (
               <p className="species-panel-attribution">
-                Photo: {species.image.attribution}
+                {t('Photo')}: {species.image.attribution}
                 {species.image.source ? ` · ${species.image.source}` : ''}
                 {species.image.license ? ` · ${species.image.license}` : ''}
               </p>
@@ -104,27 +105,25 @@ export default function SpeciesPanel({ candidate, highlight = false }) {
           type="button"
           className="species-panel-toggle"
           onClick={() => setShowDetails((value) => !value)}
-        >
-          Why this match?
-          <ChevronDown size={16} className={showDetails ? 'detail-acc-chevron open' : 'detail-acc-chevron'} />
+        >{t("Why this match?")}<ChevronDown size={16} className={showDetails ? 'detail-acc-chevron open' : 'detail-acc-chevron'} />
         </button>
 
         {showDetails && (
           <dl className="species-panel-stats">
             <div>
-              <dt>Matching traits</dt>
+              <dt>{t("Matching traits")}</dt>
               <dd>{candidate.matches}</dd>
             </div>
             <div>
-              <dt>Conflicting traits</dt>
+              <dt>{t("Conflicting traits")}</dt>
               <dd>{candidate.conflicts}</dd>
             </div>
             <div>
-              <dt>Observations used</dt>
+              <dt>{t("Observations used")}</dt>
               <dd>{candidate.knownEvidenceCount}</dd>
             </div>
             <div>
-              <dt>Score</dt>
+              <dt>{t("Score")}</dt>
               <dd>{candidate.score}</dd>
             </div>
           </dl>

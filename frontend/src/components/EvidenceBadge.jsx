@@ -1,3 +1,4 @@
+import { useLocale } from '../locale'
 const EVIDENCE_LABEL = {
   strong: 'Strong evidence',
   moderate: 'Moderate evidence',
@@ -7,6 +8,7 @@ const EVIDENCE_LABEL = {
 }
 
 export default function EvidenceBadge({ evidence }) {
+  const { t } = useLocale()
   const level = EVIDENCE_LABEL[evidence] ? evidence : 'none'
-  return <span className={`evidence-badge evidence-${level}`}>{EVIDENCE_LABEL[level]}</span>
+  return <span className={`evidence-badge evidence-${level}`}>{t(EVIDENCE_LABEL[level])}</span>
 }

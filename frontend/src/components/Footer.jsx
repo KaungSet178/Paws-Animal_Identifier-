@@ -1,3 +1,4 @@
+import { useLocale } from '../locale'
 import { Link } from 'react-router-dom'
 import { PawPrint } from 'lucide-react'
 import Wordmark from './Wordmark'
@@ -5,6 +6,7 @@ import Wordmark from './Wordmark'
 const YEAR = new Date().getFullYear()
 
 export default function Footer() {
+  const { t } = useLocale()
   return (
     <footer className="footer">
       <div className="footer-inner">
@@ -16,22 +18,19 @@ export default function Footer() {
             <Wordmark className="footer-brand-name" />
           </div>
           <p className="footer-tagline">
-            A field guide that helps you identify Myanmar&rsquo;s wild mammals from what you
-            can safely observe, powered by an explainable Prolog reasoning engine.
+            {t("A field guide that helps you identify Myanmar’s wild mammals from what you can safely observe, powered by an explainable Prolog reasoning engine.")}
           </p>
-          <p className="footer-note">
-            Always keep a safe distance. Never approach, feed, or handle wild animals.
-          </p>
+          <p className="footer-note">{t("Always keep a safe distance. Never approach, feed, or handle wild animals.")}</p>
         </div>
 
-        <nav className="footer-columns" aria-label="Footer">
+        <nav className="footer-columns" aria-label={t("Footer")}>
           <div className="footer-column">
-            <h3>Identify</h3>
-            <Link to="/identify">Start an identification</Link>
+            <h3>{t("Identify")}</h3>
+            <Link to="/identify">{t("Start an identification")}</Link>
           </div>
 
           <div className="footer-column">
-            <h3>Data Sources</h3>
+            <h3>{t("Data Sources")}</h3>
             <a href="https://www.inaturalist.org" target="_blank" rel="noreferrer">
               iNaturalist
             </a>
@@ -47,7 +46,7 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <span>&copy; {YEAR} <Wordmark /></span>
-        <span>For educational use. Not a substitute for professional wildlife advice.</span>
+        <span>{t("For educational use. Not a substitute for professional wildlife advice.")}</span>
       </div>
     </footer>
   )
