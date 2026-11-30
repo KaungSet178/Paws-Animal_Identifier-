@@ -1,12 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import SpeciesDetailCard from './SpeciesDetailCard'
 
-const GAP = 40
-const DRAG_THRESHOLD = 60
-
-// Every detail card uses the same deep teal surface.
-const CARD_RGB = '11, 54, 58'
+const DRAG_THRESHOLD = 55
+const VISIBLE_RADIUS = 2
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value))
@@ -15,8 +12,6 @@ function clamp(value, min, max) {
 export default function SpeciesDetailModal({ speciesList = [], initialKey, onClose }) {
   const list = speciesList.length ? speciesList : initialKey ? [{ key: initialKey }] : []
 
-  const viewportRef = useRef(null)
-  const [viewportWidth, setViewportWidth] = useState(0)
   const [current, setCurrent] = useState(() => {
     const found = list.findIndex((item) => item.key === initialKey)
     return found < 0 ? 0 : found
@@ -25,26 +20,18 @@ export default function SpeciesDetailModal({ speciesList = [], initialKey, onClo
   const [dragging, setDragging] = useState(false)
   const dragState = useRef(null)
 
-  const slideWidth = viewportWidth
-    ? Math.min(680, Math.round(viewportWidth * (viewportWidth < 640 ? 0.86 : 0.8)))
-    : 680
-
-  useLayoutEffect(() => {
-    const node = viewportRef.current
-    if (!node) return
-
-    const measure = () => setViewportWidth(node.clientWidth)
-    measure()
-
-    const observer = new ResizeObserver(measure)
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
   const go = useCallback(
     (next) => setCurrent(clamp(next, 0, list.length - 1)),
     [list.length],
   )
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [])
 
   useEffect(() => {
     const onKey = (event) => {
@@ -58,6 +45,7 @@ export default function SpeciesDetailModal({ speciesList = [], initialKey, onClo
 
   function handlePointerDown(event) {
     if (event.pointerType === 'mouse' && event.button !== 0) return
+    if (event.target.closest('button, a')) return
     dragState.current = {
       startX: event.clientX,
       startY: event.clientY,
@@ -80,14 +68,17 @@ export default function SpeciesDetailModal({ speciesList = [], initialKey, onClo
       setDragging(true)
     }
 
-    setDrag(dx)
+    setDrag(clamp(dx, -220, 220))
   }
 
   function handlePointerUp() {
     const state = dragState.current
     dragState.current = null
     setDragging(false)
-    if (!state?.locked) return
+    if (!state?.locked) {
+      setDrag(0)
+      return
+    }
     if (drag <= -DRAG_THRESHOLD) go(current + 1)
     else if (drag >= DRAG_THRESHOLD) go(current - 1)
     setDrag(0)
@@ -95,55 +86,49 @@ export default function SpeciesDetailModal({ speciesList = [], initialKey, onClo
 
   if (!list.length) return null
 
-  // Show at most 3 dots: a sliding window centred on the current card.
-  const MAX_DOTS = 3
-  const dotStart =
-    list.length <= MAX_DOTS ? 0 : clamp(current - 1, 0, list.length - MAX_DOTS)
-  const visibleDots = list.slice(dotStart, dotStart + MAX_DOTS)
-
-  const step = slideWidth + GAP
-  const baseOffset = viewportWidth / 2 - slideWidth / 2
-  const trackX = baseOffset - current * step + drag
+  const start = Math.max(0, current - VISIBLE_RADIUS)
+  const end = Math.min(list.length - 1, current + VISIBLE_RADIUS)
+  const visibleWindow = []
+  for (let i = start; i <= end; i += 1) {
+    visibleWindow.push({ item: list[i], index: i, offset: i - current })
+  }
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="detail-carousel" onClick={(event) => event.stopPropagation()}>
+      <div
+        className="detail-modal-shell"
+        role="dialog"
+        aria-modal="true"
+        onClick={(event) => event.stopPropagation()}
+      >
         <div
-          className="detail-carousel-viewport"
-          ref={viewportRef}
+          className={dragging ? 'detail-carousel-stage dragging' : 'detail-carousel-stage'}
+          style={{ '--drag': `${drag}px` }}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
         >
-          <div
-            className={dragging ? 'detail-carousel-track dragging' : 'detail-carousel-track'}
-            style={{ transform: `translate3d(${trackX}px, 0, 0)`, gap: `${GAP}px` }}
-          >
-            {list.map((item, index) => {
-              const position =
-                index === current ? 'active' : index < current ? 'side side-left' : 'side side-right'
+          {visibleWindow.map(({ item, index, offset }) => {
+            const absOffset = Math.abs(offset)
+            const roleClass =
+              offset === 0 ? 'is-active' : absOffset === 1 ? 'is-near' : 'is-far'
 
-              return (
-                <div
-                  key={item.key}
-                  className={`detail-carousel-slide ${position}`}
-                  style={{
-                    flexBasis: `${slideWidth}px`,
-                    width: `${slideWidth}px`,
-                    '--card-rgb': CARD_RGB,
-                  }}
-                  onClick={() => index !== current && go(index)}
-                >
-                  <SpeciesDetailCard
-                    species={item}
-                    shouldLoad={Math.abs(index - current) <= 1}
-                    onClose={index === current ? onClose : undefined}
-                  />
-                </div>
-              )
-            })}
-          </div>
+            return (
+              <div
+                key={item.key}
+                className={`detail-carousel-slot ${roleClass}`}
+                style={{ '--offset': offset }}
+                onClick={offset !== 0 ? () => go(index) : undefined}
+              >
+                <SpeciesDetailCard
+                  species={item}
+                  shouldLoad={absOffset <= 1}
+                  onClose={offset === 0 ? onClose : undefined}
+                />
+              </div>
+            )
+          })}
         </div>
 
         {list.length > 1 && (
@@ -158,20 +143,9 @@ export default function SpeciesDetailModal({ speciesList = [], initialKey, onClo
               <ChevronLeft size={20} />
             </button>
 
-            <div className="detail-carousel-dots">
-              {visibleDots.map((item, offset) => {
-                const index = dotStart + offset
-                return (
-                  <button
-                    type="button"
-                    key={item.key}
-                    className={index === current ? 'detail-carousel-dot active' : 'detail-carousel-dot'}
-                    onClick={() => go(index)}
-                    aria-label={`Go to species ${index + 1} of ${list.length}`}
-                  />
-                )
-              })}
-            </div>
+            <span className="detail-carousel-counter" aria-live="polite">
+              {current + 1} / {list.length}
+            </span>
 
             <button
               type="button"

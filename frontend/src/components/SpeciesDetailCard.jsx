@@ -62,53 +62,70 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
     ['Genus', species.genus],
   ].filter(([, value]) => hasText(value))
 
+  const bundledImage = speciesImages[speciesKey] || null
+  const primaryImage = enriched?.image?.url || bundledImage
+  const primarySourceUrl =
+    burmeseDescription?.source ||
+    (Array.isArray(enriched?.sources) && enriched.sources[0]?.url) ||
+    null
+
   return (
     <div className="detail-card" onClick={(event) => event.stopPropagation()}>
       {onClose && (
         <button type="button" className="detail-close" onClick={onClose} aria-label={t("Close")}>
-          <X size={18} />
+          <X size={17} />
         </button>
       )}
 
-      <span className="detail-badge">
-        <PawPrint size={15} strokeWidth={2.25} />
-        {t(groupName(species.group))}
-      </span>
+      <div className="detail-media">
+        <span className="detail-badge">
+          <PawPrint size={13} strokeWidth={2.25} aria-hidden="true" />
+          <span>{t(groupName(species.group))}</span>
+        </span>
 
-      <div className="detail-media" aria-hidden="true">
-        {shouldLoad && loading ? (
+        {shouldLoad && loading && !primaryImage ? (
           <div className="detail-media-loading">
             <Loader2 className="spin" size={26} />
           </div>
         ) : (
           <ImageWithFallback
-            src={enriched?.image?.url}
-            fallbackSrc={speciesImages[speciesKey]}
-            alt=""
+            src={primaryImage}
+            fallbackSrc={bundledImage}
+            alt={commonName}
             className="detail-media-img"
+            fallbackIcon={PawPrint}
+            fallbackLabel={t('Photo unavailable')}
           />
         )}
       </div>
 
-      <div className="detail-scroll">
-        <div className="detail-glass">
-          <div className="detail-heading">
-            <h2>{commonName}</h2>
-            {hasText(scientificName) && <p className="detail-scientific">{scientificName}</p>}
-          </div>
+      <div className="detail-body">
+        <div className="detail-heading">
+          <h2>{commonName}</h2>
+          {hasText(scientificName) && (
+            <p className="detail-scientific">
+              <PawPrint size={13} strokeWidth={2.2} aria-hidden="true" />
+              <span>{scientificName}</span>
+            </p>
+          )}
+        </div>
 
-          {shouldLoad && hasText(description) && (
-            <div className="detail-description">
-              <p lang={burmeseDescription ? 'my' : 'en'}>{description}</p>
-              {burmeseDescription?.source && (
-                <div className="detail-sources">
-                  <a href={burmeseDescription.source} target="_blank" rel="noreferrer">
-                    {t(burmeseDescription.sourceType === 'checklist' ? 'Myanmar mammal checklist' : 'Translated from Wikipedia')} <ExternalLink size={12} />
-                  </a>
-                  {burmeseDescription.sourceType !== 'checklist' && <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
-                    CC BY-SA 4.0 <ExternalLink size={12} />
-                  </a>}
+        <div className="detail-content">
+          {shouldLoad && (
+            <div className="detail-description-block">
+              <p className="detail-section-label">{t('Description')}</p>
+              {hasText(description) ? (
+                <p className="detail-description" lang={burmeseDescription ? 'my' : 'en'}>
+                  {description}
+                </p>
+              ) : loading ? (
+                <div className="detail-inline-loading">
+                  <Loader2 className="spin" size={16} /> {t("Loading photo & description…")}
                 </div>
+              ) : error ? (
+                <p className="detail-inline-note">{t("Photo and description are temporarily unavailable.")}</p>
+              ) : (
+                <p className="detail-inline-note">{t("No description available yet.")}</p>
               )}
             </div>
           )}
@@ -117,10 +134,8 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
             <div className="detail-stats">
               {taxonomy.map(([label, value]) => (
                 <div className="detail-stat" key={label}>
-                  <div>
-                    <span className="detail-stat-label">{t(label)}</span>
-                    <span className="detail-stat-value">{value}</span>
-                  </div>
+                  <span className="detail-stat-label">{t(label)}</span>
+                  <span className="detail-stat-value">{value}</span>
                 </div>
               ))}
             </div>
@@ -140,40 +155,58 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
             </div>
           )}
 
-          {shouldLoad && loading && (
-            <div className="detail-inline-loading">
-              <Loader2 className="spin" size={18} /> {t("Loading photo & description…")}
-            </div>
+          {shouldLoad && enriched?.image?.attribution && (
+            <p className="detail-attribution">
+              {t('Photo')}: {enriched.image.attribution}
+              {enriched.image.source ? ` · ${enriched.image.source}` : ''}
+              {enriched.image.license ? ` · ${enriched.image.license}` : ''}
+            </p>
           )}
+        </div>
 
-          {shouldLoad && !loading && error && !hasText(description) && (
-            <p className="detail-inline-note">{t("Photo and description are temporarily unavailable.")}</p>
-          )}
-
-          {shouldLoad && !loading && !error && enriched && (
-            <>
-              {!hasText(description) && (
-                <p className="detail-inline-note">{t("No description available yet.")}</p>
-              )}
-
-              {enriched.image?.attribution && (
-                <p className="detail-attribution">
-                  {t('Photo')}: {enriched.image.attribution}
-                  {enriched.image.source ? ` · ${enriched.image.source}` : ''}
-                  {enriched.image.license ? ` · ${enriched.image.license}` : ''}
-                </p>
-              )}
-
-              {Array.isArray(enriched.sources) && enriched.sources.length > 0 && (
-                <div className="detail-sources">
-                  {enriched.sources.map((source) => (
-                    source.url !== burmeseDescription?.source && <a key={source.url} href={source.url} target="_blank" rel="noreferrer">
-                      {source.name} <ExternalLink size={12} />
+        <div className="detail-footer">
+          <div className="detail-footer-meta">
+            <span className="detail-footer-label">{t(groupName(species.group))}</span>
+            {shouldLoad && (burmeseDescription?.source || enriched?.sources?.length > 0) ? (
+              <div className="detail-sources">
+                {burmeseDescription?.source && (
+                  <a href={burmeseDescription.source} target="_blank" rel="noreferrer">
+                    {t(burmeseDescription.sourceType === 'checklist' ? 'Myanmar mammal checklist' : 'Translated from Wikipedia')}
+                  </a>
+                )}
+                {burmeseDescription?.source && burmeseDescription.sourceType !== 'checklist' && (
+                  <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
+                    CC BY-SA 4.0
+                  </a>
+                )}
+                {Array.isArray(enriched?.sources) && enriched.sources.map((source) => (
+                  source.url !== burmeseDescription?.source && (
+                    <a key={source.url} href={source.url} target="_blank" rel="noreferrer">
+                      {source.name}
                     </a>
-                  ))}
-                </div>
-              )}
-            </>
+                  )
+                ))}
+              </div>
+            ) : (
+              <span className="detail-footer-value">{species.family || species.order}</span>
+            )}
+          </div>
+
+          {primarySourceUrl ? (
+            <a
+              href={primarySourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="detail-action-circle"
+              aria-label={t('Learn More')}
+              title={t('Learn More')}
+            >
+              <ExternalLink size={16} />
+            </a>
+          ) : (
+            <span className="detail-action-circle detail-action-static" aria-hidden="true">
+              <PawPrint size={16} />
+            </span>
           )}
         </div>
       </div>
