@@ -78,7 +78,8 @@ function createSpeciesEnrichmentService(options = {}) {
       wikipedia: settledValue(wikipediaResult, 'Wikipedia'),
       gbif: settledValue(gbifResult, 'GBIF')
     });
-    cache.set(key, enrichment);
+    const incomplete = !enrichment.image || !enrichment.description;
+    cache.set(key, enrichment, incomplete ? 60_000 : undefined);
     return enrichment;
   }
 

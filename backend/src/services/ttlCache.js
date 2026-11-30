@@ -15,10 +15,10 @@ class TtlCache {
     return item.value;
   }
 
-  set(key, value) {
+  set(key, value, maxTtlMs = this.ttlMs) {
     this.items.set(key, {
       value,
-      expiresAt: this.now() + this.ttlMs
+      expiresAt: this.now() + Math.min(this.ttlMs, maxTtlMs)
     });
   }
 
