@@ -495,3 +495,33 @@ test('observation validator accepts a newly added schema trait without source ch
   }, { traitDefs: dynamicTraitDefs });
   assert.deepStrictEqual(observations, [{ attribute: 'future_visible_trait', value: 'yes' }]);
 });
+
+test('unknown /api route returns 404 JSON instead of SPA fallback', async () => {
+  const response = await request(mockApp(async () => ({})), 'GET', '/api/does-not-exist');
+  assert.strictEqual(response.status, 404);
+  assert.strictEqual(response.body.error, 'NOT_FOUND');
+});
+
+test('SPA static serving and client-side route fallback work when staticDir exists', async () => {
+  const fs = require('fs');
+  const os = require('os');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mammal-spa-test-'));
+  try {
+    fs.writeFileSync(path.join(tmpDir, 'index.html'), '<!doctype html><html><body>SPA Root</body></html>');
+    const app = createApp({
+      identificationService: { reason: async () => ({}) },
+      staticDir: tmpDir
+    });
+    await withServer(app, async baseUrl => {
+      const spaRes = await fetch(`${baseUrl}/identify`);
+      assert.strictEqual(spaRes.status, 200);
+      assert((await spaRes.text()).includes('SPA Root'));
+
+      const apiRes = await fetch(`${baseUrl}/api/health`);
+      assert.strictEqual(apiRes.status, 200);
+      assert.strictEqual((await apiRes.json()).status, 'ok');
+    });
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

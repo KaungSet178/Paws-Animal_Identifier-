@@ -376,5 +376,89 @@
       "thin_separate_wide_gap": "မျက်ခုံးပါးပြီး အလယ်မှာ ကျယ်ကျယ်ကွာနေ",
       "not_clear": "မရှင်းလင်းပါ"
     }
+  },
+  "squirrel_ventral_or_side_pattern": {
+    "label": "ဝမ်းဗိုက် သို့မဟုတ် ကိုယ်ဘေးအမှတ်",
+    "text": "ရှဉ့်ရဲ့ ဝမ်းဗိုက် ဒါမှမဟုတ် ကိုယ်ဘေးမှာ ဘာကို အထင်ရှားဆုံး မြင်ရပါသလဲ။",
+    "options": {
+      "pale_or_grey_belly": "အရောင်ဖျော့ သို့မဟုတ် မီးခိုးရောင် ဝမ်းဗိုက်",
+      "reddish_or_orange_belly": "နီရောင် သို့မဟုတ် လိမ္မော်ရောင် ဝမ်းဗိုက်",
+      "bold_side_stripes": "ကိုယ်ဘေးမှာ ထင်ရှားသော အစင်းများ",
+      "variable_or_mixed_belly": "ဝမ်းဗိုက်အရောင် ရောနှော သို့မဟုတ် ပြောင်းလဲတတ်",
+      "no_obvious_contrast": "ထင်ရှားသော အရောင်ကွာခြားချက် မရှိ"
+    }
+  },
+  "gliding_mammal_marking_pattern": {
+    "label": "ကိုယ်ပေါ် အမှတ်အသား",
+    "text": "လျှောပျံသတ္တဝါမှာ ဘယ်လို အမှတ်အသား မြင်ခဲ့ပါသလဲ။",
+    "options": {
+      "spotted_or_mottled_body": "အစက်ပါ သို့မဟုတ် ပြောက်ကျားကိုယ်",
+      "pale_face_dark_tail": "မျက်နှာဖျော့ပြီး အမြီးရင့်",
+      "long_black_tail_tip": "ရှည်သော အမည်းရောင် အမြီးဖျား",
+      "pale_throat_or_belly": "လည်ချောင်း သို့မဟုတ် ဝမ်းဗိုက် အရောင်ဖျော့",
+      "plain_reddish_body": "အကွက်မပါသော နီညိုကိုယ်",
+      "grey_head_white_throat_eye_ring": "မီးခိုးရောင်ခေါင်း၊ အဖြူရောင်လည်ချောင်းနှင့် မျက်လုံးအကွင်း"
+    }
+  },
+  "ungulate_marking_layout": {
+    "label": "ခွာပါသတ္တဝါ၏ အမှတ်အသား",
+    "text": "ခွာပါသတ္တဝါမှာ ဘယ်လို အမှတ်အသား ထင်ရှားပါသလဲ။",
+    "options": {
+      "white_lower_legs": "ခြေထောက်အောက်ပိုင်း အဖြူ",
+      "pale_rump_patch": "တင်ပါးမှာ အရောင်ဖျော့ကွက်",
+      "white_throat_bib": "လည်ချောင်းမှာ အဖြူကွက်",
+      "pale_moustache_or_throat": "နှုတ်ခမ်းမွေးပုံ သို့မဟုတ် လည်ချောင်း အရောင်ဖျော့",
+      "plain_no_obvious_marking": "ထင်ရှားသော အမှတ်မရှိ",
+      "side_throat_stripes": "လည်ချောင်းဘေးမှာ အစင်းများ"
+    }
+  },
+  "cetacean_head_or_body_marking": {
+    "label": "ခေါင်းနှင့် ကိုယ်ပေါ် လက္ခဏာ",
+    "text": "ဝေလငါး ဒါမှမဟုတ် လင်းပိုင်ရဲ့ ခေါင်း သို့မဟုတ် ကိုယ်ပေါ်မှာ ဘာကို အထင်ရှားဆုံး မြင်ရပါသလဲ။",
+    "options": {
+      "asymmetric_white_lower_jaw": "အောက်မေးရိုးတစ်ဖက်သာ အဖြူ",
+      "three_rostrum_ridges": "နှာတံပေါ် အခုံးသုံးခု",
+      "single_rostrum_ridge_plain_jaw": "နှာတံပေါ် အခုံးတစ်ခုနှင့် အမှတ်မပါသော မေးရိုး",
+      "white_flipper_band": "ရေယက်ပေါ် အဖြူရစ်",
+      "long_white_flippers_or_knobbly_head": "ရှည်သော အဖြူရောင်ရေယက် သို့မဟုတ် အဖုပါသောခေါင်း",
+      "bulbous_head_no_beak": "ခေါင်းလုံးပြီး နှာတံမထင်ရှား",
+      "long_thin_beak": "ရှည်ပြီး သွယ်သော နှာတံ",
+      "smooth_sloping_head_to_beak": "ခေါင်းမှ နှာတံအထိ ချောမွေ့စွာ လျှောဆင်း",
+      "heavily_scarred_blunt_head": "အမာရွတ်များသော တုံးသည့်ခေါင်း",
+      "sloping_head_indistinct_beak": "ခေါင်းလျှောဆင်းပြီး နှာတံမထင်ရှား"
+    }
+  },
+  "ungulate_horn_or_antler_layout": {
+    "label": "ဦးချိုပုံစံ",
+    "text": "ခွာပါသတ္တဝါရဲ့ ဦးချိုတွေ ဘယ်လိုပုံစံလဲ။",
+    "options": {
+      "branched_antlers": "အကိုင်းခွဲ သမင်ချို",
+      "short_backward_curved_horns": "တိုပြီး နောက်ဘက်ကွေးသော ချို",
+      "upright_inward_curved_horns": "မတ်ပြီး အတွင်းဘက်ကွေးသော ချို",
+      "massive_wide_sweeping_horns": "ဘေးသို့ ကျယ်ပြန့်ကွေးသော ချိုကြီး",
+      "small_hidden_antlers": "သေးငယ်ပြီး ဖုံးကွယ်နေသော သမင်ချို",
+      "no_horns_or_antlers_seen": "ဦးချို မမြင်ရ"
+    }
+  },
+  "bat_face_or_shoulder_layout": {
+    "label": "လင်းနို့မျက်နှာနှင့် ပခုံး",
+    "text": "လင်းနို့ရဲ့ မျက်နှာ ဒါမှမဟုတ် ပခုံးမှာ ဘာကို မြင်ရပါသလဲ။",
+    "options": {
+      "roundleaf_four_side_leaflets": "ရွက်ဝိုင်းနှာခေါင်းဘေး အမြှေးငယ်လေးခု",
+      "white_or_pale_shoulder_patches": "ပခုံးပေါ် အဖြူ သို့မဟုတ် အရောင်ဖျော့ကွက်",
+      "joined_large_ears_broad_noseleaf": "ဆက်နေသော နားရွက်ကြီးများနှင့် ကျယ်သော နှာခေါင်းအမြှေး",
+      "lyre_shaped_noseleaf": "စောင်းပုံ နှာခေါင်းအမြှေး",
+      "no_obvious_face_or_shoulder_mark": "မျက်နှာနှင့် ပခုံးပေါ် ထင်ရှားသော အမှတ်မရှိ"
+    }
+  },
+  "rodent_tail_relative_length": {
+    "label": "ကိုယ်နှင့် နှိုင်းသော အမြီးအရှည်",
+    "text": "ကြွက်မျိုးရဲ့ အမြီးက ကိုယ်ထည်နဲ့ နှိုင်းရင် ဘယ်လောက် ရှည်ပါသလဲ။",
+    "options": {
+      "tail_longer_than_body": "ကိုယ်ထည်ထက် ပိုရှည်",
+      "tail_about_body_length": "ကိုယ်ထည်လောက် ရှည်",
+      "tail_shorter_than_body": "ကိုယ်ထည်ထက် ပိုတို",
+      "tail_not_clear": "အမြီး မရှင်းလင်းပါ"
+    }
   }
 }

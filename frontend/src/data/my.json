@@ -89,5 +89,8 @@
   "Mammals": "နို့တိုက်သတ္တဝါများ",
   "Clear filters": "စစ်ထုတ်ချက်များ ရှင်းမည်",
   "Clear search": "ရှာဖွေမှု ရှင်းမည်",
-  "Photo unavailable": "ဓာတ်ပုံ မရှိသေးပါ"
+  "Photo unavailable": "ဓာတ်ပုံ မရှိသေးပါ",
+  "Browse the Myanmar mammal identifier catalogue.": "မြန်မာနိုင်ငံ နို့တိုက်သတ္တဝါ မျိုးစိတ်ရှာဖွေရေးစာရင်းကို လေ့လာပါ။",
+  "Primary possible match": "အကိုက်ညီနိုင်ဆုံး မျိုးစိတ်",
+  "Alternative possible matches": "ကိုက်ညီနိုင်သည့် အခြားမျိုးစိတ်များ"
 }

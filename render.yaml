@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: myanmar-mammal-expert-system
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PROLOG_TIMEOUT_MS
+        value: "8000"
+      - key: EXTERNAL_API_TIMEOUT_MS
+        value: "5000"
+      - key: SPECIES_CACHE_TTL_MS
+        value: "21600000"

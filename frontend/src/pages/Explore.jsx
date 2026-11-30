@@ -72,7 +72,7 @@ export default function Explore() {
           <span className="explore-hero-accent">{t("Catalogue")}</span>
         </h1>
         <p className="explore-hero-sub">
-          {t("Browse the mammals in the Myanmar checklist.")} ({speciesData.length} {t("species")})
+          {t("Browse the Myanmar mammal identifier catalogue.")} ({speciesData.length} {t("species")})
         </p>
       </header>
 

@@ -10,5 +10,6 @@ module.exports = {
   prologTimeoutMs: Number(process.env.PROLOG_TIMEOUT_MS || 8000),
   externalApiTimeoutMs: Number(process.env.EXTERNAL_API_TIMEOUT_MS || 5000),
   speciesCacheTtlMs: Number(process.env.SPECIES_CACHE_TTL_MS || 21600000),
-  projectRoot: path.resolve(__dirname, '..', '..', '..')
+  projectRoot: path.resolve(__dirname, '..', '..', '..'),
+  frontendDistDir: process.env.FRONTEND_DIST_DIR || path.resolve(__dirname, '..', '..', '..', 'frontend', 'dist')
 };
