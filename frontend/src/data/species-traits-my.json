@@ -1,0 +1,317 @@
+{
+  "body_size_impression": {
+    "label": "ကိုယ်အရွယ်အစား",
+    "values": {
+      "mouse_or_smaller": "ကြွက်အရွယ် သို့မဟုတ် ပိုသေးငယ်",
+      "rabbit_or_cat_sized": "ယုန် သို့မဟုတ် ကြောင်အရွယ်ခန့်",
+      "dog_sized": "ခွေးအရွယ်ခန့်",
+      "deer_sized": "သမင်အရွယ်ခန့်",
+      "cow_or_larger": "နွားအရွယ် သို့မဟုတ် ပိုကြီးမား"
+    }
+  },
+  "body_form": {
+    "label": "ကိုယ်ပုံသဏ္ဌာန်",
+    "values": {
+      "bat_like": "လင်းနို့ပုံစံ",
+      "mouse_rat_like": "ကြွက်ပုံစံ",
+      "squirrel_like": "ရှဉ့်ပုံစံ",
+      "rabbit_hare_like": "ယုန်ပုံစံ",
+      "shrew_mole_like": "ကြွက်စုတ်/ပွေးပုံစံ",
+      "monkey_like": "မျောက်ပုံစံ",
+      "cat_like": "ကြောင်ပုံစံ",
+      "dog_like": "ခွေးပုံစံ",
+      "long_body_short_legs": "ကိုယ်ထည်ရှည် ခြေတံတို",
+      "hoofed_like": "သမင်/နွားမျိုးပုံစံ",
+      "elephant_like": "ဆင်ပုံစံ",
+      "pangolin_like": "သင်းခွေချပ်ပုံစံ",
+      "gliding_mammal_like": "ဝဲပျံသတ္တဝါပုံစံ",
+      "whale_dolphin_like": "ဝေလငါး/လင်းပိုင်ပုံစံ",
+      "dugong_like": "ရေဝက်ပုံစံ",
+      "bear_like": "ဝက်ဝံပုံစံ",
+      "pig_like": "ဝက်ပုံစံ",
+      "rhino_like": "ကြံ့ပုံစံ",
+      "tapir_like": "ကြံ့သူတော်ပုံစံ",
+      "porcupine_like": "ဖြူကောင်ပုံစံ",
+      "other": "အခြား"
+    }
+  },
+  "body_covering": {
+    "label": "ကိုယ်ခန္ဓာအဖုံး",
+    "values": {
+      "fur_or_hair": "အမွေးအမှင်",
+      "spines_or_quills": "ဆူးချွန်များ",
+      "scales": "အကြေးခွံများ",
+      "mostly_smooth_skin": "ချောမွေ့သော အရေပြား"
+    }
+  },
+  "movement_seen": {
+    "label": "လှုပ်ရှားသွားလာပုံ",
+    "values": {
+      "walking_or_running": "လမ်းလျှောက်/ပြေးလွှားခြင်း",
+      "hopping": "ခုန်သွားခြင်း",
+      "climbing": "တွယ်တက်ခြင်း",
+      "flying": "ပျံသန်းခြင်း",
+      "gliding": "ဝဲပျံခြင်း",
+      "swimming": "ရေကူးခြင်း",
+      "digging_or_burrowing": "မြေတွင်းတူးခြင်း"
+    }
+  },
+  "observation_place": {
+    "label": "ကျက်စားရာနေရာ",
+    "values": {
+      "ground": "မြေပြင်ပေါ်",
+      "tree_or_bush": "သစ်ပင်/ချုံပုတ်ပေါ်",
+      "air": "လေထဲ",
+      "freshwater_or_wetland": "ရေချိုနှင့် ရေတိမ်ဒေသ",
+      "sea_or_coast": "ပင်လယ်နှင့် ကမ်းရိုးတန်း",
+      "cave": "လိုဏ်ဂူအတွင်း",
+      "building_or_roof": "အဆောက်အအုံနှင့် အိမ်ခေါင်မိုး",
+      "other": "အခြား"
+    }
+  },
+  "time_seen": {
+    "label": "ကျက်စားချိန်",
+    "values": {
+      "day": "နေ့ဘက်",
+      "dawn_or_dusk": "အရုဏ်တက်နှင့် ဆည်းဆာချိန်",
+      "night": "ညဘက်"
+    }
+  },
+  "primary_color": {
+    "label": "အဓိကအရောင်",
+    "values": {
+      "black": "အနက်ရောင်",
+      "dark_brown": "အညိုရင့်ရောင်",
+      "brown": "အညိုရောင်",
+      "grey": "မီးခိုးရောင်",
+      "white_or_cream": "အဖြူ/နို့နှစ်ရောင်",
+      "reddish_or_orange": "နီညို/လိမ္မော်ရောင်",
+      "yellowish_or_buff": "ဝါဖျော့ရောင်",
+      "mixed": "အရောင်စုံ"
+    }
+  },
+  "body_pattern": {
+    "label": "ကိုယ်ပေါ်အကွက်အစင်း",
+    "values": {
+      "plain": "အကွက်အစင်းမပါ (တစ်ရောင်တည်း)",
+      "spotted": "အစက်အပြောက်များ",
+      "striped": "အစင်းကြောင်းများ",
+      "banded": "အရစ်ကွင်း/အကွက်စင်းများ",
+      "patched": "အကွက်ကြီးများ",
+      "masked": "မျက်နှာဖုံးပုံအကွက်",
+      "ringed": "အရစ်ကွင်းများ",
+      "dorsal_stripe": "ကျောစင်းကြောင်း",
+      "mixed": "အကွက်အစင်း ရောနှော"
+    }
+  },
+  "tail_impression": {
+    "label": "အမြီးအရှည်",
+    "values": {
+      "no_obvious_tail": "အမြီးမထင်ရှား",
+      "short": "တိုတောင်း",
+      "medium": "အလယ်အလတ်",
+      "long": "ရှည်လျား",
+      "very_long": "အလွန်ရှည်လျား"
+    }
+  },
+  "tail_shape": {
+    "label": "အမြီးပုံစံ",
+    "values": {
+      "thin": "သေးသွယ်",
+      "bushy": "အမွေးဖွား",
+      "thick": "ထူထဲ",
+      "ringed": "အရစ်ကွင်းများပါ",
+      "flattened": "ပြားချပ် (လှော်တက်ပုံ)",
+      "fluked": "နှစ်ခွအမြီးရေယက်",
+      "tufted_tip": "အမြီးဖျား အမွေးစုပါ",
+      "other": "အခြား"
+    }
+  },
+  "ear_size_impression": {
+    "label": "နားရွက်အရွယ်",
+    "values": {
+      "small": "သေးငယ်",
+      "medium": "အလယ်အလတ်",
+      "large": "ကြီးမား",
+      "very_large": "အလွန်ကြီးမား"
+    }
+  },
+  "ear_shape_simple": {
+    "label": "နားရွက်ပုံစံ",
+    "values": {
+      "rounded": "အဝိုင်းပုံ",
+      "pointed": "အချွန်ပုံ",
+      "long_upright": "ရှည်၍ ထောင်မတ်နေသောပုံ",
+      "broad": "ကျယ်ပြန့်သောပုံ",
+      "funnel_like": "ကတော့ပုံ",
+      "other": "အခြား"
+    }
+  },
+  "snout_shape_simple": {
+    "label": "နှုတ်သီးပုံစံ",
+    "values": {
+      "short_blunt": "တို၍ တုံးသောပုံ",
+      "long_pointed": "ရှည်၍ ချွန်ထက်",
+      "pig_like": "ဝက်နှုတ်သီးပုံ",
+      "trunk_like": "နှာမောင်းပုံ",
+      "long_narrow": "ရှည်၍ သွယ်လျ",
+      "other": "အခြား"
+    }
+  },
+  "leg_foot_appearance": {
+    "label": "ခြေထောက်ပုံစံ",
+    "values": {
+      "hooves": "ခွာပါခြေထောက်",
+      "paws": "ခြေဖဝါးပျော့",
+      "grasping_hands_or_feet": "ဆုပ်ကိုင်နိုင်သော ခြေလက်",
+      "webbed_feet": "ရေကူးအမြှေးပါ ခြေထောက်",
+      "broad_digging_feet": "မြေတူးရန် ကျယ်ပြန့်သော ခြေထောက်",
+      "small_rodent_like_feet": "ကြွက်ခြေထောက်ပုံ ခြေသေး"
+    }
+  },
+  "horns_or_antlers": {
+    "label": "ဦးချို/သမင်ချို",
+    "values": {
+      "single_horn": "ဦးချိုတစ်ချောင်း",
+      "horns": "ဦးချိုများ",
+      "branched_antlers": "အကိုင်းခွဲ သမင်ချို"
+    }
+  },
+  "horn_shape_simple": {
+    "label": "ဦးချိုပုံစံ",
+    "values": {
+      "short_straight": "တို၍ ဖြောင့်တန်းသောပုံ",
+      "long_straight": "ရှည်၍ ဖြောင့်တန်းသောပုံ",
+      "curved": "ကွေးညွတ်သောပုံ",
+      "spiral": "လိမ်ကောက်သောပုံ",
+      "other": "အခြား"
+    }
+  },
+  "tusks_visible": {
+    "label": "အစွယ်",
+    "values": {
+      "yes": "ပါရှိသည်"
+    }
+  },
+  "quills_or_spines_visible": {
+    "label": "ဆူးချွန်",
+    "values": {
+      "yes": "ပါရှိသည်"
+    }
+  },
+  "gliding_membrane_visible": {
+    "label": "ဝဲပျံအရေပြားအမြှေး",
+    "values": {
+      "yes": "ပါရှိသည်"
+    }
+  },
+  "bat_nose_shape": {
+    "label": "လင်းနို့နှာခေါင်း",
+    "values": {
+      "plain": "ရိုးရိုးနှာခေါင်း",
+      "leaf_like": "သစ်ရွက်ပုံ အရေပြားအလွှာ",
+      "horseshoe_like": "မြင်းခွာပုံ အရေပြားအခေါက်",
+      "tube_like": "ပြွန်ပုံနှာပေါက်",
+      "other": "အခြား"
+    }
+  },
+  "bat_tail_visibility": {
+    "label": "လင်းနို့အမြီး",
+    "values": {
+      "tail_visible": "အမြီးထင်ရှား",
+      "tail_within_membrane": "အမြီးအများစု နောက်ဘက်အမြှေးအတွင်းရှိ",
+      "tail_tip_beyond_membrane": "အမြီးဖျား နောက်ဘက်အမြှေးအပြင်သို့ ထွက်နေ"
+    }
+  },
+  "rodent_tail_type": {
+    "label": "ကြွက်မျိုးအမြီး",
+    "values": {
+      "bushy": "အမွေးဖွား",
+      "furry_not_bushy": "အမွေးပါ (မဖွား)",
+      "mostly_bare_or_scaly": "အမွေးမပါ/အကြေးခွံပါ",
+      "short_thick": "တို၍ ထူထဲ",
+      "other": "အခြား"
+    }
+  },
+  "primate_face_marking": {
+    "label": "မျက်နှာအမှတ်အသား",
+    "values": {
+      "plain": "ထင်ရှားသော အမှတ်အသားမရှိ",
+      "pale_face": "မျက်နှာအရောင်ဖျော့",
+      "dark_face": "မျက်နှာအမည်း/အရောင်ရင့်",
+      "eye_rings": "မျက်လုံးပတ်လည် အကွင်း",
+      "cheek_whiskers": "ထင်ရှားသော ပါးမွေး",
+      "crest_or_crown": "ဦးခေါင်းထိပ် အမွေးမောက်",
+      "beard_or_moustache": "မုတ်ဆိတ်/နှုတ်ခမ်းမွေး",
+      "mixed": "အမှတ်အသား အမျိုးမျိုး",
+      "white_face_ring": "မျက်နှာပတ်လည် အဖြူ/အရောင်ဖျော့ အကွင်း",
+      "reddish_face": "ပန်းရောင်/နီညိုရောင် အမွေးမဲ့မျက်နှာ"
+    }
+  },
+  "carnivore_face_marking": {
+    "label": "မျက်နှာအမှတ်အသား",
+    "values": {
+      "plain": "ထင်ရှားသော အမှတ်အသားမရှိ",
+      "dark_mask": "အရောင်ရင့် မျက်နှာဖုံးအကွက်",
+      "pale_mask": "အရောင်ဖျော့ မျက်နှာဖုံးအကွက်",
+      "eye_stripes": "မျက်လုံးအနီး အစင်းကြောင်းများ",
+      "cheek_stripes": "ပါးပြင်အစင်းကြောင်းများ",
+      "mixed": "အမှတ်အသား အမျိုးမျိုး"
+    }
+  },
+  "carnivore_tail_marking": {
+    "label": "အမြီးအမှတ်အသား",
+    "values": {
+      "plain": "အကွက်အစင်းမပါ",
+      "rings": "အရစ်ကွင်းများ",
+      "dark_tip": "အမြီးဖျား အရောင်ရင့်",
+      "white_tip": "အမြီးဖျား အဖြူ",
+      "tufted_tip": "အမြီးဖျား အမွေးစုပါ",
+      "other": "အခြား"
+    }
+  },
+  "cetacean_dorsal_fin": {
+    "label": "ကျောဆူးတောင်",
+    "values": {
+      "small": "ကျောဆူးတောင်ငယ်",
+      "tall": "မြင့်မားသော ကျောဆူးတောင်",
+      "curved_back": "နောက်သို့ကွေးသော ကျောဆူးတောင်",
+      "rounded_low": "နိမ့်ဝိုင်းသော ကျောဆူးတောင်"
+    }
+  },
+  "cetacean_beak": {
+    "label": "နှုတ်သီး",
+    "values": {
+      "short_beak": "နှုတ်သီးတို",
+      "obvious_long_beak": "ထင်ရှားသော နှုတ်သီးရှည်"
+    }
+  },
+  "cetacean_color_pattern": {
+    "label": "ကိုယ်ထည်အရောင်ကွက်",
+    "values": {
+      "uniform_dark": "အရောင်ရင့်တစ်ရောင်တည်း",
+      "mostly_grey": "မီးခိုးရောင်အများစု",
+      "light_belly": "ဝမ်းဗိုက် အရောင်ဖျော့",
+      "side_patch": "ကိုယ်ဘေး အရောင်ကွဲအကွက်",
+      "eye_patch": "မျက်လုံးအနီး အကွက်",
+      "saddle_patch": "ကျောပေါ် ကုန်းနှီးပုံအကွက်",
+      "mottled": "ပြောက်ကျားအကွက်",
+      "striped": "အစင်းကြောင်းများ",
+      "mixed": "အကွက်အစင်း ရောနှော"
+    }
+  },
+  "mole_front_feet": {
+    "label": "ရှေ့ခြေထောက်",
+    "values": {
+      "broad_digging_feet": "မြေတူးရန် ကျယ်ပြန့်သော ခြေထောက်"
+    }
+  },
+  "primate_brow_pattern": {
+    "label": "မျက်ခုံးပုံစံ",
+    "values": {
+      "connected_or_nearly_connected": "မျက်ခုံးနှစ်ဖက် ဆက်နေ/ဆက်လုနီးပါး",
+      "two_separate_brows": "သီးခြားအဖြူရောင် မျက်ခုံးနှစ်ဖက်",
+      "thin_separate_wide_gap": "မျက်ခုံးပါး၍ အလယ်တွင် ကျယ်ကျယ်ကွာနေ"
+    }
+  }
+}

@@ -12,7 +12,7 @@ function hasText(value) {
 }
 
 export default function SpeciesDetailCard({ species, shouldLoad = true, onClose }) {
-  const { t, language, speciesName } = useLocale()
+  const { t, language, speciesName, speciesTraitLabel, speciesTraitValue } = useLocale()
   const speciesKey = species.key
   const [enriched, setEnriched] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -146,9 +146,16 @@ export default function SpeciesDetailCard({ species, shouldLoad = true, onClose 
               <p className="detail-traits-title">{t("How to recognise it")}</p>
               <dl className="detail-traits-grid">
                 {traits.map((trait) => (
-                  <div className="detail-trait" key={trait.label + trait.value}>
-                    <dt>{trait.label}</dt>
-                    <dd>{trait.value}</dd>
+                  <div
+                    className="detail-trait"
+                    key={(trait.id || trait.label) + (trait.valueKey || trait.value)}
+                  >
+                    <dt>{trait.id ? speciesTraitLabel(trait.id, trait.label) : trait.label}</dt>
+                    <dd>
+                      {trait.id && trait.valueKey
+                        ? speciesTraitValue(trait.id, trait.valueKey, trait.value)
+                        : trait.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
